@@ -90,7 +90,8 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
 <div class="card">
 <div style="display:flex;justify-content:space-between;align-items:center"><h3>সদস্যদের পেমেন্ট অবস্থা - ৮ জন</h3><span style="font-size:11px;color:#dc2626">● মোট বকেয়া ২০,০০০ টাকা</span></div>
 <div style="text-align:right;font-size:12px;margin-bottom:8px">মাসের বিস্তারিত ∨ নভেম্বর ২০২৬ ∨</div>
-<div id="homeList"></div>
+<button class="menu-btn" onclick="document.querySelector('.top nav').classList.toggle('open')">⋮</button>
+  <div id="homeList"></div>
 <button class="btn" style="margin-top:10px" onclick="openDeposit()">💰 টাকা জমা দিলাম</button>
 <div class="card" style="background:#fff7ed;margin-top:14px"><h3>⏳ পেন্ডিং জমা - একাউন্টেন্ট Approve করবেন</h3><div id="pendingList"><div class="muted">এখনো কোনো পেন্ডিং জমা নেই।</div></div></div>
 </div>
