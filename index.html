@@ -53,6 +53,32 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px;text
 </style>
 </head>
 <body>
+<!-- PASSWORD LOCK START - ধলেশ্বরী সমিতি -->
+<div id="lockScreen" style="position:fixed;inset:0;background:#0f172a;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;">
+  <div style="background:white;padding:30px;border-radius:16px;width:100%;max-width:360px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.3);">
+    <h2 style="margin:0 0 5px;color:#0f172a;">🔒 ধলেশ্বরী সমিতি</h2>
+    <p style="color:#64748b;margin:0 0 20px;">সদস্যদের জন্য সংরক্ষিত</p>
+    <input id="sitePass" type="password" placeholder="পাসওয়ার্ড দিন" style="width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;box-sizing:border-box;font-size:16px;">
+    <button onclick="checkPass()" style="width:100%;margin-top:12px;padding:12px;background:#16a34a;color:white;border:none;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;">ঢুকুন</button>
+    <p id="wrongMsg" style="color:red;display:none;margin-top:10px;">ভুল পাসওয়ার্ড!</p>
+  </div>
+</div>
+<script>
+function checkPass(){
+  var p = document.getElementById('sitePass').value;
+  if(p === 'dholeshwari123'){
+    document.getElementById('lockScreen').style.display='none';
+    localStorage.setItem('samiti_login','yes');
+  } else {
+    document.getElementById('wrongMsg').style.display='block';
+  }
+}
+if(localStorage.getItem('samiti_login')==='yes'){
+  document.getElementById('lockScreen').style.display='none';
+}
+document.getElementById('sitePass').addEventListener('keypress', function(e){ if(e.key==='Enter'){ checkPass(); } });
+</script>
+<!-- PASSWORD LOCK END -->
 <div class="top">
 <div class="header-title"><div class="t">ধলেশ্বরী সমিতি</div></div>
 <nav><a id="nav-home" class="active" onclick="show('home',this)">হোম</a><a id="nav-members" onclick="show('members',this)">সদস্য</a><a id="nav-hisab" onclick="show('hisab',this)">হিসাব</a><a id="nav-profile" onclick="show('profile',this)">প্রোফাইল</a></nav>
