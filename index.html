@@ -8,7 +8,6 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Hind Siliguri',Arial,sans-serif}
 body{background:#eef2ff;color:#1f2937;font-weight:600}
-
 .top{background:#fff;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.06)}
 .header-title{text-align:center;line-height:1.1;flex:1}
 .header-title .t{font-size:24px;font-weight:900;color:#1e40af;letter-spacing:1px}
@@ -51,6 +50,15 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px;text
 .receiptImg{width:100%;border-radius:10px;margin-top:8px}
 .dueBox{background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:10px;margin-top:10px;text-align:center;font-weight:800;color:#dc2626}
 @media(max-width:800px){.flex{flex-direction:column}.grid{grid-template-columns:repeat(2,1fr)}.top{flex-direction:column;gap:8px;padding:10px}.top nav{gap:16px;font-size:15px;justify-content:center;width:100%}.header-title .t{font-size:22px}}
+.menu-btn{display:none;font-size:32px;background:none;border:none;cursor:pointer;color:#1e5cb8}
+@media(max-width:700px){
+.top{flex-direction:row!important;position:relative}
+.header-title{flex:1;text-align:left}
+.top nav{display:none!important;position:absolute;top:100%;left:10px;right:10px;background:#fff;flex-direction:column;gap:0!important;padding:10px;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,.15);z-index:99}
+.top nav.open{display:flex!important}
+.top nav a{padding:12px;border-bottom:1px solid #eef2ff}
+.menu-btn{display:block!important}
+}
 </style>
 </head>
 <body>
@@ -82,7 +90,7 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
 <!-- PASSWORD LOCK END -->
 <div class="top">
 <div class="header-title" style="display:flex; align-items:center; gap:10px;"><img src="D logo.jpeg" style="width:45px; height:45px; border-radius:50%; object-fit:cover; flex-shrink:0;"><div style="line-height:1.2;"><div class="t" style="font-size:22px;">ধলেশ্বরী সমিতি</div><div style="font-size:13px; color:#FFD700;">সঞ্চয়ে সমৃদ্ধি</div></div></div>
-<nav><a id="nav-home" class="active" onclick="show('home',this)">হোম</a><a id="nav-members" onclick="show('members',this)">সদস্য</a><a id="nav-hisab" onclick="show('hisab',this)">হিসাব</a><a id="nav-profile" onclick="show('profile',this)">প্রোফাইল</a></nav>
+<button class="menu-btn" onclick="document.querySelector('.top nav').classList.toggle('open')">⋮</button><nav><a id="nav-home" class="active" onclick="show('home',this)">হোম</a><a id="nav-members" onclick="show('members',this)">সদস্য</a><a id="nav-hisab" onclick="show('hisab',this)">হিসাব</a><a id="nav-profile" onclick="show('profile',this)">প্রোফাইল</a></nav>
 </div>
 <div class="wrap">
 <div id="home" class="page active">
@@ -90,7 +98,6 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
 <div class="card">
 <div style="display:flex;justify-content:space-between;align-items:center"><h3>সদস্যদের পেমেন্ট অবস্থা - ৮ জন</h3><span style="font-size:11px;color:#dc2626">● মোট বকেয়া ২০,০০০ টাকা</span></div>
 <div style="text-align:right;font-size:12px;margin-bottom:8px">মাসের বিস্তারিত ∨ নভেম্বর ২০২৬ ∨</div>
-<button class="menu-btn" onclick="document.querySelector('.top nav').classList.toggle('open')">⋮</button>
   <div id="homeList"></div>
 <button class="btn" style="margin-top:10px" onclick="openDeposit()">💰 টাকা জমা দিলাম</button>
 <div class="card" style="background:#fff7ed;margin-top:14px"><h3>⏳ পেন্ডিং জমা - একাউন্টেন্ট Approve করবেন</h3><div id="pendingList"><div class="muted">এখনো কোনো পেন্ডিং জমা নেই।</div></div></div>
@@ -193,7 +200,7 @@ function openProfile(idx){
   show('profile',document.getElementById('nav-profile'));
 }
 function filterM(){let q=document.getElementById('search').value.toLowerCase();renderM(members.filter(m=>m.name.toLowerCase().includes(q)||m.bn.includes(q)))}
-function show(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.top nav a').forEach(a=>a.classList.remove('active'));if(el)el.classList.add('active');window.scrollTo(0,0)}
+function show(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.top nav a').forEach(a=>a.classList.remove('active'));if(el)el.classList.add('active');var n=document.querySelector('.top nav');if(n)n.classList.remove('open');window.scrollTo(0,0)}
 function tab(el,id){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));el.classList.add('active');['t1','t2','t3'].forEach(x=>document.getElementById(x).style.display=x==id?'block':'none')}
 function selectPay(type){
   document.getElementById('payBkash').classList.toggle('active',type=='bkash');
