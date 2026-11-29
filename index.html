@@ -212,6 +212,11 @@ const members=[
 {name:"Shaha Alam",bn:"শাহা আলম",phone:"+96596672701",join:"১ জানুয়ারি ২০২৫",status:"Active",cls:"rose",init:"S",paid:"১,২০,০০০",due:"০",history:histNov,photo:"",months:"২৩ মাস (জানু ২০২৫ - নভে ২০২৬)",extra:"১০,০০০ + ২২ × ৫,০০০"},
 {name:"Ali Hossain",bn:"আলি হোসাইন",phone:"+6582633519",join:"১ জানুয়ারি ২০২৫",status:"Active",cls:"sky",init:"A",paid:"১,২০,০০০",due:"০",history:histNov,photo:"",months:"২৩ মাস (জানু ২০২৫ - নভে ২০২৬)",extra:"১০,০০০ + ২২ × ৫,০০০"}
 ];
+// রিফ্রেশ দিলেও ছবি থাকবে
+try{
+  let savedPhotos=JSON.parse(localStorage.getItem('samiti_photos')||'{}');
+  members.forEach(m=>{ if(savedPhotos[m.name]) m.photo=savedPhotos[m.name]; });
+}catch(e){}
 let pendings=[]; let receipts=[]; let currentIndex=0;
 function avatarHTML(m){ if(m.photo) return `<img src="${m.photo}">`; return m.init; }
 function statusPill(m){ return m.status=='Due' ? `<span class="pill red">🔴 বকেয়া - ৳${m.due}</span>` : `<span class="pill green">◉ পরিশোধিত</span>`; }
@@ -264,7 +269,31 @@ function renderPendings(){
 }
 function approvePending(i){ pendings[i].status='Approved'; renderPendings(); alert(pendings[i].name+' এর জমা Approved হয়ে গেছে।'); }
 function changePhoto(input){
-  if(!input.files[0])return; let r=new FileReader(); r.onload=e=>{ members[currentIndex].photo=e.target.result; renderM(members); renderHome(); openProfile(currentIndex); alert('ছবি আপলোড হয়ে গেছে!'); }; r.readAsDataURL(input.files[0]);
+  if(!input.files[0])return;
+  let file=input.files[0];
+  let reader=new FileReader();
+  reader.onload=e=>{
+    let img=new Image();
+    img.onload=()=>{
+      let canvas=document.createElement('canvas');
+      let max=300;
+      let w=img.width, h=img.height;
+      if(w>h){ if(w>max){ h=h*max/w; w=max; } } else { if(h>max){ w=w*max/h; h=max; } }
+      canvas.width=w; canvas.height=h;
+      canvas.getContext('2d').drawImage(img,0,0,w,h);
+      let smallImg=canvas.toDataURL('image/jpeg',0.8);
+      members[currentIndex].photo=smallImg;
+      try{
+        let saved=JSON.parse(localStorage.getItem('samiti_photos')||'{}');
+        saved[members[currentIndex].name]=smallImg;
+        localStorage.setItem('samiti_photos',JSON.stringify(saved));
+      }catch(e){}
+      renderM(members); renderHome(); openProfile(currentIndex);
+      alert('ছবি সেভ হয়ে গেছে! এখন রিফ্রেশ দিলেও থাকবে।');
+    };
+    img.src=e.target.result;
+  };
+  reader.readAsDataURL(file);
 }
 function sendToDrive(file, base64){
   fetch(SCRIPT_URL, {method:'POST', body: JSON.stringify({name: members[currentIndex].name + '_' + Date.now() + '_' + file.name, type: file.type, image: base64})}).catch(()=>{});
