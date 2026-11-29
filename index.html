@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ধলেশ্বরী সমিতি</title>
 <link rel="icon" type="image/jpeg" href="D logo.jpeg">
-<link rel="apple-touch-icon" href="D logo.jpeg">
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Hind Siliguri',Arial,sans-serif}
 body{background:#eef2ff;color:#1f2937;font-weight:600}
@@ -108,9 +107,7 @@ function checkPass(){
     document.getElementById('wrongMsg').style.display='block';
   }
 }
-if(localStorage.getItem('samiti_login')==='yes'){
-  document.getElementById('lockScreen').style.display='none';
-}
+if(localStorage.getItem('samiti_login')==='yes'){ document.getElementById('lockScreen').style.display='none'; }
 document.getElementById('sitePass').addEventListener('keypress', function(e){ if(e.key==='Enter'){ checkPass(); } });
 </script>
 <div class="top">
@@ -169,7 +166,7 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
 <div class="card"><h3>আমার তথ্য</h3><div class="row"><span>💰 মোট পরিশোধ</span><b style="color:#16a34a" id="pPaid">৳১,২০,০০০</b></div><div class="row"><span>⚠️ মোট বকেয়া</span><b style="color:#dc2626" id="pDue">৳০</b></div><div class="row"><span>📅 মোট মাস</span><b id="pMonths">২৩ মাস (জানু ২০২৫ - নভে ২০২৬)</b></div><div class="row"><span>📅 মাসিক চাঁদা</span><b>৳৫,০০০</b></div><div id="pDueBox"></div></div>
 <div class="card" id="t1"><h3>পেমেন্ট হিস্ট্রি - পুরা বিস্তারিত</h3><div id="pHistory" style="max-height:400px;overflow:auto"></div></div>
 <div class="card" id="t2" style="display:none"><h3>আমার রিসিপ্ট</h3><div id="pReceipt"><div class="muted">এখনো কোনো রিসিপ্ট আপলোড হয় নাই।</div></div><br><input type="file" accept="image/*" style="display:none" id="profileReceiptFile" onchange="uploadProfileReceipt(this)"><button class="btn2" onclick="document.getElementById('profileReceiptFile').click()">+ রসিদ আপলোড করুন</button></div>
-<div class="card" id="t3" style="display:none"><h3>সেটিংস / ছবি</h3><p class="muted">নিজের ছবি আপলোড করুন, প্রোফাইলে দেখা যাবে</p><br><label>নাম</label><input id="pNameInput" value="Yamin Khan"><label>মোবাইল</label><input id="pPhoneInput" value="01919191104"><br><br><label class="btn2" style="display:block;text-align:center;cursor:pointer">📷 প্রোফাইল ছবি আপলোড করুন<input type="file" accept="image/*" style="display:none" onchange="changePhoto(this)"></label><br><button class="btn">সেভ করুন</button></div>
+<div class="card" id="t3" style="display:none"><h3>সেটিংস / ছবি</h3><p class="muted">নিজের ছবি আপলোড করুন, প্রোফাইলে দেখা যাবে - সবাই দেখবে</p><br><label>নাম</label><input id="pNameInput" value="Yamin Khan"><label>মোবাইল</label><input id="pPhoneInput" value="01919191104"><br><br><label class="btn2" style="display:block;text-align:center;cursor:pointer">📷 প্রোফাইল ছবি আপলোড করুন<input type="file" accept="image/*" style="display:none" onchange="changePhoto(this)"></label><br><button class="btn">সেভ করুন</button></div>
 </div>
 <div class="card" style="align-self:flex-start"><h3>দ্রুত কার্যক্রম</h3><button class="btn" style="margin-bottom:10px" onclick="openDeposit()">💰 টাকা জমা দিলাম</button><button class="btn" style="margin-bottom:10px;background:#fff;color:#1f2937;border:1px solid #ddd">🔒 পাসওয়ার্ড পরিবর্তন করুন</button><button class="btn" style="background:#fff;color:#1f2937;border:1px solid #ddd">❓ সাহায্য ও সহায়তা</button><div class="muted" style="margin-top:14px;text-align:center">📞 বিকাশ: 01309937647</div></div>
 </div>
@@ -183,7 +180,7 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
 <label>পেমেন্ট মাধ্যম</label><select id="dMethod"><option>bKash - 01309937647 (Mofikul Islam)</option><option>Premier Bank - 019812100003021</option></select>
 <br><br><button class="btn" onclick="submitDeposit()">সাবমিট করুন - Pending থাকবে</button><br><br><button class="btn-gray" style="width:100%" onclick="closeDeposit()">বন্ধ করুন</button></div></div>
 <script>
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbycRrD8gBtC4jCIdqCk7MH7sUib-cp53LinE7gacJjQTZ7DOVJ_LvAYwA0QGTQlcpwg/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwOoU53VOAvRYNg2CfEBs9qxyZfOPbIJUiCBC21Q2sUzTzQ53zYJJ9XgF4uJOlHB2Dj/exec";
 function updateClock(){
   try{
     var now = new Date();
@@ -212,11 +209,6 @@ const members=[
 {name:"Shaha Alam",bn:"শাহা আলম",phone:"+96596672701",join:"১ জানুয়ারি ২০২৫",status:"Active",cls:"rose",init:"S",paid:"১,২০,০০০",due:"০",history:histNov,photo:"",months:"২৩ মাস (জানু ২০২৫ - নভে ২০২৬)",extra:"১০,০০০ + ২২ × ৫,০০০"},
 {name:"Ali Hossain",bn:"আলি হোসাইন",phone:"+6582633519",join:"১ জানুয়ারি ২০২৫",status:"Active",cls:"sky",init:"A",paid:"১,২০,০০০",due:"০",history:histNov,photo:"",months:"২৩ মাস (জানু ২০২৫ - নভে ২০২৬)",extra:"১০,০০০ + ২২ × ৫,০০০"}
 ];
-// রিফ্রেশ দিলেও ছবি থাকবে
-try{
-  let savedPhotos=JSON.parse(localStorage.getItem('samiti_photos')||'{}');
-  members.forEach(m=>{ if(savedPhotos[m.name]) m.photo=savedPhotos[m.name]; });
-}catch(e){}
 let pendings=[]; let receipts=[]; let currentIndex=0;
 function avatarHTML(m){ if(m.photo) return `<img src="${m.photo}">`; return m.init; }
 function statusPill(m){ return m.status=='Due' ? `<span class="pill red">🔴 বকেয়া - ৳${m.due}</span>` : `<span class="pill green">◉ পরিশোধিত</span>`; }
@@ -268,6 +260,13 @@ function renderPendings(){
   list.innerHTML=pendings.map((p,i)=>`<div class="row"><div><b>${p.name}</b><div class="muted">${p.month} • ${p.date} • ${p.method} • ৳${p.amt}</div></div><div style="display:flex;gap:6px">${p.status=='Pending'?`<button class="btn-orange" onclick="approvePending(${i})">Approve (একাউন্টেন্ট)</button><span class="pill orange">⏳ Pending</span>`:`<span class="pill green">✅ Approved</span>`}</div></div>`).join('');
 }
 function approvePending(i){ pendings[i].status='Approved'; renderPendings(); alert(pendings[i].name+' এর জমা Approved হয়ে গেছে।'); }
+function loadPhotosFromDrive(){
+  fetch(SCRIPT_URL + '?action=getPhotos').then(r=>r.json()).then(data=>{
+    if(!data) return;
+    members.forEach(m=>{ if(data[m.name]) m.photo = data[m.name]; });
+    renderM(members); renderHome(); renderHisabTable();
+  }).catch(()=>{});
+}
 function changePhoto(input){
   if(!input.files[0])return;
   let file=input.files[0];
@@ -276,20 +275,23 @@ function changePhoto(input){
     let img=new Image();
     img.onload=()=>{
       let canvas=document.createElement('canvas');
-      let max=300;
-      let w=img.width, h=img.height;
+      let max=600; let w=img.width, h=img.height;
       if(w>h){ if(w>max){ h=h*max/w; w=max; } } else { if(h>max){ w=w*max/h; h=max; } }
       canvas.width=w; canvas.height=h;
       canvas.getContext('2d').drawImage(img,0,0,w,h);
-      let smallImg=canvas.toDataURL('image/jpeg',0.8);
-      members[currentIndex].photo=smallImg;
-      try{
-        let saved=JSON.parse(localStorage.getItem('samiti_photos')||'{}');
-        saved[members[currentIndex].name]=smallImg;
-        localStorage.setItem('samiti_photos',JSON.stringify(saved));
-      }catch(e){}
+      let dataUrl=canvas.toDataURL('image/jpeg',0.85);
+      let base64=dataUrl.split(',')[1];
+      members[currentIndex].photo=dataUrl;
       renderM(members); renderHome(); openProfile(currentIndex);
-      alert('ছবি সেভ হয়ে গেছে! এখন রিফ্রেশ দিলেও থাকবে।');
+      alert('আপলোড হচ্ছে... একটু অপেক্ষা করো, Drive-এ সেভ হচ্ছে।');
+      fetch(SCRIPT_URL,{method:'POST', body: JSON.stringify({type:'profilePhoto', name: members[currentIndex].name, fileName: members[currentIndex].name + '_photo.jpg', mimeType:'image/jpeg', image: base64})})
+      .then(r=>r.json()).then(res=>{
+        if(res.url){
+          members[currentIndex].photo=res.url;
+          renderM(members); renderHome(); openProfile(currentIndex);
+          alert('✅ হয়ে গেছে! এখন সবাই - ফোন, পিসি সব জায়গায় তোমার নতুন ছবি দেখবে।');
+        }
+      }).catch(()=>{ alert('Drive-এ সেভ হতে সমস্যা হইছে, আবার চেষ্টা করো।'); });
     };
     img.src=e.target.result;
   };
@@ -310,6 +312,7 @@ function renderReceipts(){
   box.innerHTML=receipts.map((src,i)=>`<div style="border:1px solid #e5e7eb;border-radius:10px;padding:10px;margin-bottom:10px"><b>রসিদ #${i+1} - ${members[currentIndex].name}</b><img src="${src}" class="receiptImg"><div class="pill green" style="margin-top:8px">✅ Verified</div></div>`).join('');
 }
 renderM(members);renderHome();renderHisabTable();openProfile(0);show('home',document.getElementById('nav-home'));
+loadPhotosFromDrive();
 </script>
 </body>
 </html>
