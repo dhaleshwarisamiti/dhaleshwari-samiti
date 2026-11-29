@@ -50,6 +50,12 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px;text
 .modal.open{display:flex}.modalBox{background:#fff;border-radius:14px;padding:20px;width:100%;max-width:420px;max-height:90vh;overflow:auto}
 .receiptImg{width:100%;border-radius:10px;margin-top:8px}
 .dueBox{background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:10px;margin-top:10px;text-align:center;font-weight:800;color:#dc2626}
+/* FIXED PROFILE HEADER */
+.profile-head{display:flex;gap:14px;align-items:center}
+.profile-head .p-info{flex:1;min-width:0}
+.profile-head .p-info b{display:block;font-size:19px;line-height:1.35;word-break:break-word;white-space:normal}
+.profile-head .p-info .muted{word-break:break-word}
+.profile-head .p-btn{flex-shrink:0}
 @media(max-width:800px){.flex{flex-direction:column}.grid{grid-template-columns:repeat(2,1fr)}.top{flex-direction:column;gap:8px;padding:10px}.top nav{gap:16px;font-size:15px;justify-content:center;width:100%}.header-title .t{font-size:22px}}
 .menu-btn{display:none;font-size:32px;background:none;border:none;cursor:pointer;color:#1e5cb8}
 .home-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -84,6 +90,13 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px;text
 .datetime-bar{font-size:12px;padding:6px 8px}
 #hisabTable{display:none}
 .hisab-card{display:block}
+/* MOBILE PROFILE FIX */
+.profile-head{flex-direction:column;text-align:center;align-items:center}
+.profile-head .p-info{width:100%;text-align:center}
+.profile-head .p-info b{font-size:21px}
+.profile-head .p-btn{width:100%}
+.profile-head .p-btn label{width:100%;display:block;text-align:center;padding:12px}
+.profile-head #pAvatar{width:90px!important;height:90px!important;font-size:32px!important}
 }
 </style>
 </head>
@@ -158,11 +171,11 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
 <div class="card"><h3>📊 মাসিক সঞ্চয় বৃদ্ধি</h3><div class="chart"><div class="bar" style="height:20%">10k</div><div class="bar" style="height:30%">25k</div><div class="bar" style="height:40%">40k</div><div class="bar" style="height:55%">60k</div><div class="bar" style="height:70%">85k</div><div class="bar" style="height:100%">120k</div></div><div style="display:flex;justify-content:space-between;font-size:12px;color:#64748b;margin-top:6px"><span>জানু ২০২৫</span><span>জুন ২০২৫</span><span>ডিসে ২০২৫</span><span>মে ২০২৬</span><span>সেপ্টে ২০২৬</span><span>নভে ২০২৬</span></div></div>
 </div>
 <div id="profile" class="page">
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px"><div style="display:flex;gap:10px;align-items:center"><button class="backbtn" onclick="show('members',document.getElementById('nav-members'))">← সদস্য তালিকায় ফিরুন</button><h2 style="margin:0">প্রোফাইল</h2></div><span class="pill blue" id="pStatus">সদস্য • সক্রিয়</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="backbtn" onclick="show('members',document.getElementById('nav-members'))">← সদস্য তালিকায় ফিরুন</button><h2 style="margin:0">প্রোফাইল</h2></div><span class="pill blue" id="pStatus">সদস্য • সক্রিয়</span></div>
 <div class="tabs"><button class="active" onclick="tab(this,'t1')">আমার পেমেন্ট হিস্ট্রি</button><button onclick="tab(this,'t2')">আমার রিসিপ্ট</button><button onclick="tab(this,'t3')">সেটিংস / ছবি</button></div>
 <div class="flex">
 <div style="flex:1.6;display:flex;flex-direction:column;gap:16px">
-<div class="card" style="display:flex;gap:14px;align-items:center"><div class="avatar" id="pAvatar" style="width:72px;height:72px;font-size:26px">Y</div><div style="flex:1"><b style="font-size:19px" id="pName">Yamin Khan</b><div class="muted" id="pPhone">📞 01919191104</div><div class="muted" id="pJoin">📅 সদস্য হয়েছেন: ১ জানুয়ারি ২০২৫</div></div><label class="btn2" style="cursor:pointer">📷 ছবি বদলান<input type="file" accept="image/*" style="display:none" onchange="changePhoto(this)"></label></div>
+<div class="card profile-head"><div class="avatar" id="pAvatar" style="width:72px;height:72px;font-size:26px">Y</div><div class="p-info"><b id="pName">Yamin Khan</b><div class="muted" id="pPhone">📞 01919191104</div><div class="muted" id="pJoin">📅 সদস্য হয়েছেন: ১ জানুয়ারি ২০২৫</div></div><div class="p-btn"><label class="btn2" style="cursor:pointer">📷 ছবি বদলান<input type="file" accept="image/*" style="display:none" onchange="changePhoto(this)"></label></div></div>
 <div class="card"><h3>আমার তথ্য</h3><div class="row"><span>💰 মোট পরিশোধ</span><b style="color:#16a34a" id="pPaid">৳১,২০,০০০</b></div><div class="row"><span>⚠️ মোট বকেয়া</span><b style="color:#dc2626" id="pDue">৳০</b></div><div class="row"><span>📅 মোট মাস</span><b id="pMonths">২৩ মাস (জানু ২০২৫ - নভে ২০২৬)</b></div><div class="row"><span>📅 মাসিক চাঁদা</span><b>৳৫,০০০</b></div><div id="pDueBox"></div></div>
 <div class="card" id="t1"><h3>পেমেন্ট হিস্ট্রি - পুরা বিস্তারিত</h3><div id="pHistory" style="max-height:400px;overflow:auto"></div></div>
 <div class="card" id="t2" style="display:none"><h3>আমার রিসিপ্ট</h3><div id="pReceipt"><div class="muted">এখনো কোনো রিসিপ্ট আপলোড হয় নাই।</div></div><br><input type="file" accept="image/*" style="display:none" id="profileReceiptFile" onchange="uploadProfileReceipt(this)"><button class="btn2" onclick="document.getElementById('profileReceiptFile').click()">+ রসিদ আপলোড করুন</button></div>
