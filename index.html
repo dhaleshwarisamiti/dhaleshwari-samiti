@@ -50,7 +50,6 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px;text
 .modal.open{display:flex}.modalBox{background:#fff;border-radius:14px;padding:20px;width:100%;max-width:420px;max-height:90vh;overflow:auto}
 .receiptImg{width:100%;border-radius:10px;margin-top:8px}
 .dueBox{background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:10px;margin-top:10px;text-align:center;font-weight:800;color:#dc2626}
-/* FIXED PROFILE HEADER */
 .profile-head{display:flex;gap:14px;align-items:center}
 .profile-head .p-info{flex:1;min-width:0}
 .profile-head .p-info b{display:block;font-size:19px;line-height:1.35;word-break:break-word;white-space:normal}
@@ -90,7 +89,6 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px;text
 .datetime-bar{font-size:12px;padding:6px 8px}
 #hisabTable{display:none}
 .hisab-card{display:block}
-/* MOBILE PROFILE FIX */
 .profile-head{flex-direction:column;text-align:center;align-items:center}
 .profile-head .p-info{width:100%;text-align:center}
 .profile-head .p-info b{font-size:21px}
@@ -137,7 +135,7 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
 <div class="month-line">মাসের বিস্তারিত ∨ নভেম্বর ২০২৬ ∨</div>
   <div id="homeList"></div>
 <button class="btn" style="margin-top:10px" onclick="openDeposit()">💰 টাকা জমা দিলাম</button>
-<div class="card" style="background:#fff7ed;margin-top:14px"><h3>⏳ পেন্ডিং জমা - একাউন্টেন্ট Approve করবেন</h3><div id="pendingList"><div class="muted">এখনো কোনো পেন্ডিং জমা নেই।</div></div></div>
+<div class="card" style="background:#fff7ed;margin-top:14px"><h3>⏳ পেন্ডিং জমা - একাউন্টেন্ট Approve করবেন</h3><div id="pendingList"><div class="muted">লোড হচ্ছে...</div></div></div>
 </div>
 <div style="flex:1;display:flex;flex-direction:column;gap:16px">
 <div class="bluebox"><div style="display:flex;gap:12px">
@@ -154,7 +152,7 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
 </div>
 </div>
 </div>
-<div style="text-align:center;font-size:12px;color:#64748b;margin-top:14px">© ২০২৫ ধলেশ্বরী সমিতি • সংস্করণ ২.৩ - Sheet Connected</div>
+<div style="text-align:center;font-size:12px;color:#64748b;margin-top:14px">© ২০২৫ ধলেশ্বরী সমিতি • সংস্করণ ২.৪ - Pending Fixed</div>
 </div>
 <div id="members" class="page">
 <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><h2 style="margin:0">সদস্য তালিকা - ৮ জন</h2><div style="display:flex;gap:10px"><input id="search" placeholder="🔍 সদস্য খুঁজুন..." oninput="filterM()" style="width:200px;margin:0"><button class="btn2">+ নতুন সদস্য</button></div></div><p class="muted" style="margin-top:8px">👆 যেকোনো সদস্যের নামে / কার্ডে প্রেস করলে তার প্রোফাইল খুলে যাবে • 🔴 লাল = বকেয়া আছে</p></div>
@@ -262,17 +260,27 @@ function closeDeposit(){document.getElementById('depositModal').classList.remove
 function submitDeposit(){
   let name=document.getElementById('dName').value, date=document.getElementById('dDate').value, month=document.getElementById('dMonth').value, amt=document.getElementById('dAmount').value, method=document.getElementById('dMethod').value;
   if(!amt){alert('অংক দিন');return;}
-  pendings.push({name,date,month,amt,method,status:'Pending'});
-  fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({type:'deposit',name:name,date:date,month:month,amount:amt,method:method})}).catch(()=>{});
-  renderPendings(); closeDeposit(); alert('জমা Pending এ গেছে + Google Sheet এ চলে গেছে। একাউন্টেন্ট Approve করলে হিসাব হবে।');
+  fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({type:'deposit',name:name,date:date,month:month,amount:amt,method:method})}).then(()=>{ loadPendings(); }).catch(()=>{});
+  closeDeposit(); alert('জমা Pending এ গেছে + Sheet এ চলে গেছে। একাউন্টেন্ট Approve করলে হিসাব হবে।');
+}
+function loadPendings(){
+  fetch(SCRIPT_URL + '?action=getPendings').then(r=>r.json()).then(data=>{
+    if(Array.isArray(data)){ pendings = data; renderPendings(); }
+  }).catch(()=>{});
 }
 function renderPendings(){
-  document.getElementById('pendingCount').textContent=pendings.filter(p=>p.status=='Pending').length+' টি';
+  var pendingOnly = pendings.filter(p=>p.status=='Pending');
+  document.getElementById('pendingCount').textContent=pendingOnly.length+' টি';
   let list=document.getElementById('pendingList');
   if(pendings.length==0){list.innerHTML='<div class="muted">এখনো কোনো পেন্ডিং জমা নেই।</div>';return;}
-  list.innerHTML=pendings.map((p,i)=>`<div class="row"><div><b>${p.name}</b><div class="muted">${p.month} • ${p.date} • ${p.method} • ৳${p.amt}</div></div><div style="display:flex;gap:6px">${p.status=='Pending'?`<button class="btn-orange" onclick="approvePending(${i})">Approve (একাউন্টেন্ট)</button><span class="pill orange">⏳ Pending</span>`:`<span class="pill green">✅ Approved</span>`}</div></div>`).join('');
+  list.innerHTML=pendings.map((p,i)=>`<div class="row"><div><b>${p.name}</b><div class="muted">${p.month} • ${p.date} • ${p.method} • ৳${p.amount||p.amt}</div></div><div style="display:flex;gap:6px">${p.status=='Pending'?`<button class="btn-orange" onclick="approvePending(${i})">Approve (একাউন্টেন্ট)</button><span class="pill orange">⏳ Pending</span>`:`<span class="pill green">✅ Approved</span>`}</div></div>`).join('');
 }
-function approvePending(i){ pendings[i].status='Approved'; renderPendings(); alert(pendings[i].name+' এর জমা Approved হয়ে গেছে।'); }
+function approvePending(i){
+  var p = pendings[i];
+  if(!confirm(p.name + ' এর ৳' + (p.amount||p.amt) + ' জমা Approve করবেন?')) return;
+  fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({type:'approve', row:p.row, name:p.name, amount:p.amount||p.amt})}).then(()=>{ loadPendings(); }).catch(()=>{});
+  pendings[i].status='Approved'; renderPendings(); alert(p.name+' এর জমা Approved হয়ে গেছে। Sheet-এও Approved লেখা হয়ে গেছে।');
+}
 function fixPhotoUrl(u){
   if(!u) return u;
   if(u.includes('uc?export=view') || u.includes('drive.google.com/file/d/')){
@@ -336,7 +344,7 @@ function renderReceipts(){
   box.innerHTML=receipts.map((src,i)=>`<div style="border:1px solid #e5e7eb;border-radius:10px;padding:10px;margin-bottom:10px"><b>রসিদ #${i+1} - ${members[currentIndex].name}</b><img src="${src}" class="receiptImg"><div class="pill green" style="margin-top:8px">✅ Verified</div></div>`).join('');
 }
 renderM(members);renderHome();renderHisabTable();openProfile(0);show('home',document.getElementById('nav-home'));
-loadPhotosFromDrive();
+loadPhotosFromDrive(); loadPendings();
 </script>
 </body>
 </html>
