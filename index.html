@@ -180,7 +180,7 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
 <label>পেমেন্ট মাধ্যম</label><select id="dMethod"><option>bKash - 01309937647 (Mofikul Islam)</option><option>Premier Bank - 019812100003021</option></select>
 <br><br><button class="btn" onclick="submitDeposit()">সাবমিট করুন - Pending থাকবে</button><br><br><button class="btn-gray" style="width:100%" onclick="closeDeposit()">বন্ধ করুন</button></div></div>
 <script>
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwOoU53VOAvRYNg2CfEBs9qxyZfOPbIJUiCBC21Q2sUzTzQ53zYJJ9XgF4uJOlHB2Dj/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyMtlVf4t3e2MNMcZdsMCjpLy1OYYVEoRMs7hbliLkghUvn8_v_IvFLXiDYdyi8-6MW/exec";
 function updateClock(){
   try{
     var now = new Date();
@@ -210,7 +210,7 @@ const members=[
 {name:"Ali Hossain",bn:"আলি হোসাইন",phone:"+6582633519",join:"১ জানুয়ারি ২০২৫",status:"Active",cls:"sky",init:"A",paid:"১,২০,০০০",due:"০",history:histNov,photo:"",months:"২৩ মাস (জানু ২০২৫ - নভে ২০২৬)",extra:"১০,০০০ + ২২ × ৫,০০০"}
 ];
 let pendings=[]; let receipts=[]; let currentIndex=0;
-function avatarHTML(m){ if(m.photo) return `<img src="${m.photo}">`; return m.init; }
+function avatarHTML(m){ if(m.photo) return `<img src="${m.photo}" onerror="this.parentElement.textContent='${m.init}'">`; return m.init; }
 function statusPill(m){ return m.status=='Due' ? `<span class="pill red">🔴 বকেয়া - ৳${m.due}</span>` : `<span class="pill green">◉ পরিশোধিত</span>`; }
 function renderM(list){document.getElementById('memberGrid').innerHTML=list.map(m=>{let idx=members.indexOf(m);return `<div class="card member" onclick="openProfile(${idx})"><div class="avatar ${m.cls}">${avatarHTML(m)}</div><div class="mname">${m.name}</div><div style="font-size:13px;color:#475569">${m.bn}</div><div class="muted">📞 ${m.phone}</div><div class="muted">যোগদান: ${m.join}</div><br>${statusPill(m)}<div style="font-size:12px;margin-top:6px">মোট জমা: ${m.paid}</div><div class="hint">প্রোফাইল দেখুন →</div></div>`}).join('')}
 function renderHome(){document.getElementById('homeList').innerHTML=members.map((m,i)=>`<div class="row" style="cursor:pointer" onclick="openProfile(${i})"><div style="display:flex;gap:10px;align-items:center;min-width:0"><div class="avatar ${m.cls}">${avatarHTML(m)}</div><div style="min-width:0"><b>${m.name}</b><div class="muted" style="font-size:11px">মোট জমা: ${m.paid}${m.status=='Due'?' • বকেয়া: '+m.due:''}</div></div></div>${statusPill(m)}</div>`).join('')}
@@ -260,10 +260,21 @@ function renderPendings(){
   list.innerHTML=pendings.map((p,i)=>`<div class="row"><div><b>${p.name}</b><div class="muted">${p.month} • ${p.date} • ${p.method} • ৳${p.amt}</div></div><div style="display:flex;gap:6px">${p.status=='Pending'?`<button class="btn-orange" onclick="approvePending(${i})">Approve (একাউন্টেন্ট)</button><span class="pill orange">⏳ Pending</span>`:`<span class="pill green">✅ Approved</span>`}</div></div>`).join('');
 }
 function approvePending(i){ pendings[i].status='Approved'; renderPendings(); alert(pendings[i].name+' এর জমা Approved হয়ে গেছে।'); }
+function fixPhotoUrl(u){
+  if(!u) return u;
+  if(u.includes('uc?export=view') || u.includes('drive.google.com/file/d/')){
+    var id = '';
+    var m = u.match(/[?&]id=([^&]+)/);
+    if(m) id = m[1];
+    else { var m2 = u.match(/\/d\/([^\/]+)/); if(m2) id = m2[1]; }
+    if(id) return 'https://drive.google.com/thumbnail?id=' + id + '&sz=w600';
+  }
+  return u;
+}
 function loadPhotosFromDrive(){
   fetch(SCRIPT_URL + '?action=getPhotos').then(r=>r.json()).then(data=>{
     if(!data) return;
-    members.forEach(m=>{ if(data[m.name]) m.photo = data[m.name]; });
+    members.forEach(m=>{ if(data[m.name]) m.photo = fixPhotoUrl(data[m.name]); });
     renderM(members); renderHome(); renderHisabTable();
   }).catch(()=>{});
 }
@@ -287,7 +298,7 @@ function changePhoto(input){
       fetch(SCRIPT_URL,{method:'POST', body: JSON.stringify({type:'profilePhoto', name: members[currentIndex].name, fileName: members[currentIndex].name + '_photo.jpg', mimeType:'image/jpeg', image: base64})})
       .then(r=>r.json()).then(res=>{
         if(res.url){
-          members[currentIndex].photo=res.url;
+          members[currentIndex].photo=fixPhotoUrl(res.url);
           renderM(members); renderHome(); openProfile(currentIndex);
           alert('✅ হয়ে গেছে! এখন সবাই - ফোন, পিসি সব জায়গায় তোমার নতুন ছবি দেখবে।');
         }
