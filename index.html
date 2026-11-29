@@ -61,6 +61,14 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px;text
 @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 .datetime-bar{background:#fff;text-align:center;padding:7px 10px;font-size:13px;font-weight:700;color:#1e40af;border-bottom:1px solid #e2e8f0;white-space:nowrap;overflow:hidden}
 .datetime-bar span{color:#0f172a}
+.hisab-card{display:none}
+.hisab-item{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin-bottom:10px}
+.hisab-item .h-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hisab-item .h-name{font-weight:800;color:#1e40af;font-size:16px}
+.hisab-item .h-grid{display:flex;gap:10px;margin-top:10px}
+.hisab-item .h-box{flex:1;background:#fff;border-radius:10px;padding:8px;text-align:center;border:1px solid #eef2f7}
+.hisab-item .h-box small{font-size:11px;color:#64748b}
+.hisab-item .h-box b{font-size:15px;display:block;margin-top:2px}
 @media(max-width:700px){
 .top{flex-direction:row!important;position:relative}
 .header-title{flex:1;text-align:left}
@@ -75,6 +83,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px;text
 .ticker{font-size:13px;padding:8px 0}
 .ticker-track{animation-duration:32s}
 .datetime-bar{font-size:12px;padding:6px 8px}
+#hisabTable{display:none}
+.hisab-card{display:block}
 }
 </style>
 </head>
@@ -141,13 +151,13 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
 <div class="grid" id="memberGrid"></div>
 </div>
 <div id="hisab" class="page">
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><div><h2 style="margin:0">হিসাব - মাসিক হিসাব</h2><div class="muted">জানুয়ারি ২০২৫ - নভেম্বর ২০২৬ পর্যন্ত হিসাব</div></div><button class="btn2" onclick="openDeposit()">+ নতুন এন্ট্রি যোগ করুন</button></div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px"><div><h2 style="margin:0">হিসাব - মাসিক হিসাব</h2><div class="muted">জানুয়ারি ২০২৫ - নভেম্বর ২০২৬ পর্যন্ত হিসাব</div></div><button class="btn2" onclick="openDeposit()">+ নতুন এন্ট্রি যোগ করুন</button></div>
 <div class="flex" style="margin-bottom:18px">
-<div class="card"><div style="display:flex;justify-content:space-between"><div><div class="muted">মোট তহবিল (৮ জন)</div><div style="font-size:26px;font-weight:800">৯,৪০,০০০ টাকা</div><div class="muted">৬ জন × ১,২০,০০০ + ২ জন × ১,১০,০০০</div></div><div style="font-size:32px">💰</div></div></div>
-<div class="card"><div style="display:flex;justify-content:space-between"><div><div class="muted">মোট বকেয়া</div><div style="font-size:26px;font-weight:800;color:#dc2626">২০,০০০ টাকা</div><div class="muted">আল মামুন ১০,০০০ + মফিকুল ১০,০০০</div></div><div style="font-size:32px">⚠️</div></div></div>
-<div class="card"><div style="display:flex;justify-content:space-between"><div><div class="muted">পেন্ডিং জমা</div><div style="font-size:26px;font-weight:800;color:#d97706" id="pendingCount">০ টি</div><div class="muted">একাউন্টেন্ট Approve এর অপেক্ষায়</div></div><div style="font-size:32px">⏳</div></div></div>
+<div class="card" style="margin-bottom:0"><div style="display:flex;justify-content:space-between"><div><div class="muted">মোট তহবিল (৮ জন)</div><div style="font-size:26px;font-weight:800">৯,৪০,০০০ টাকা</div><div class="muted">৬ জন × ১,২০,০০০ + ২ জন × ১,১০,০০০</div></div><div style="font-size:32px">💰</div></div></div>
+<div class="card" style="margin-bottom:0"><div style="display:flex;justify-content:space-between"><div><div class="muted">মোট বকেয়া</div><div style="font-size:26px;font-weight:800;color:#dc2626">২০,০০০ টাকা</div><div class="muted">আল মামুন ১০,০০০ + মফিকুল ১০,০০০</div></div><div style="font-size:32px">⚠️</div></div></div>
+<div class="card" style="margin-bottom:0"><div style="display:flex;justify-content:space-between"><div><div class="muted">পেন্ডিং জমা</div><div style="font-size:26px;font-weight:800;color:#d97706" id="pendingCount">০ টি</div><div class="muted">একাউন্টেন্ট Approve এর অপেক্ষায়</div></div><div style="font-size:32px">⏳</div></div></div>
 </div>
-<div class="card"><h3>👥 জন প্রতি মোট হিসাব - নামে প্রেস করলে প্রোফাইল খুলবে</h3><p class="muted">সবাই জানুয়ারি ২০২৫: ১০,০০০ দিয়ে শুরু • ৬ জন নভেম্বর ২০২৬ পর্যন্ত, ২ জন সেপ্টেম্বর ২০২৬ পর্যন্ত (অক্টোবর + নভেম্বর বকেয়া)</p><table style="margin-top:10px" id="hisabTable"></table></div>
+<div class="card"><h3>👥 জন প্রতি মোট হিসাব - নামে প্রেস করলে প্রোফাইল খুলবে</h3><p class="muted">সবাই জানুয়ারি ২০২৫: ১০,০০০ দিয়ে শুরু • ৬ জন নভেম্বর ২০২৬ পর্যন্ত, ২ জন সেপ্টেম্বর ২০২৬ পর্যন্ত (অক্টোবর + নভেম্বর বকেয়া)</p><div style="overflow-x:auto"><table style="margin-top:10px" id="hisabTable"></table></div><div id="hisabCards" class="hisab-card"></div></div>
 <div class="card"><h3>📊 মাসিক সঞ্চয় বৃদ্ধি</h3><div class="chart"><div class="bar" style="height:20%">10k</div><div class="bar" style="height:30%">25k</div><div class="bar" style="height:40%">40k</div><div class="bar" style="height:55%">60k</div><div class="bar" style="height:70%">85k</div><div class="bar" style="height:100%">120k</div></div><div style="display:flex;justify-content:space-between;font-size:12px;color:#64748b;margin-top:6px"><span>জানু ২০২৫</span><span>জুন ২০২৫</span><span>ডিসে ২০২৫</span><span>মে ২০২৬</span><span>সেপ্টে ২০২৬</span><span>নভে ২০২৬</span></div></div>
 </div>
 <div id="profile" class="page">
@@ -207,7 +217,10 @@ function avatarHTML(m){ if(m.photo) return `<img src="${m.photo}">`; return m.in
 function statusPill(m){ return m.status=='Due' ? `<span class="pill red">🔴 বকেয়া - ৳${m.due}</span>` : `<span class="pill green">◉ পরিশোধিত</span>`; }
 function renderM(list){document.getElementById('memberGrid').innerHTML=list.map(m=>{let idx=members.indexOf(m);return `<div class="card member" onclick="openProfile(${idx})"><div class="avatar ${m.cls}">${avatarHTML(m)}</div><div class="mname">${m.name}</div><div style="font-size:13px;color:#475569">${m.bn}</div><div class="muted">📞 ${m.phone}</div><div class="muted">যোগদান: ${m.join}</div><br>${statusPill(m)}<div style="font-size:12px;margin-top:6px">মোট জমা: ${m.paid}</div><div class="hint">প্রোফাইল দেখুন →</div></div>`}).join('')}
 function renderHome(){document.getElementById('homeList').innerHTML=members.map((m,i)=>`<div class="row" style="cursor:pointer" onclick="openProfile(${i})"><div style="display:flex;gap:10px;align-items:center;min-width:0"><div class="avatar ${m.cls}">${avatarHTML(m)}</div><div style="min-width:0"><b>${m.name}</b><div class="muted" style="font-size:11px">মোট জমা: ${m.paid}${m.status=='Due'?' • বকেয়া: '+m.due:''}</div></div></div>${statusPill(m)}</div>`).join('')}
-function renderHisabTable(){document.getElementById('hisabTable').innerHTML=`<tr><th>সদস্য</th><th>জানু ২০২৫</th><th>বাকি মাস</th><th>মোট জমা</th><th>মোট বকেয়া</th><th>স্ট্যাটাস</th></tr>`+members.map((m,i)=>`<tr style="cursor:pointer" onclick="openProfile(${i})"><td style="color:#1e40af;font-weight:700">${m.name} →</td><td>১০,০০০</td><td>${m.extra}</td><td><b style="color:#16a34a">${m.paid}</b></td><td><b style="color:#dc2626">${m.due}</b></td><td>${statusPill(m)}</td></tr>`).join('')}
+function renderHisabTable(){
+document.getElementById('hisabTable').innerHTML=`<tr><th>সদস্য</th><th>জানু ২০২৫</th><th>বাকি মাস</th><th>মোট জমা</th><th>মোট বকেয়া</th><th>স্ট্যাটাস</th></tr>`+members.map((m,i)=>`<tr style="cursor:pointer" onclick="openProfile(${i})"><td style="color:#1e40af;font-weight:700">${m.name} →</td><td>১০,০০০</td><td>${m.extra}</td><td><b style="color:#16a34a">${m.paid}</b></td><td><b style="color:#dc2626">${m.due}</b></td><td>${statusPill(m)}</td></tr>`).join('');
+document.getElementById('hisabCards').innerHTML=members.map((m,i)=>`<div class="hisab-item" onclick="openProfile(${i})"><div class="h-top"><div class="h-name">${m.name} →</div>${statusPill(m)}</div><div class="h-grid"><div class="h-box"><small>মোট জমা</small><b style="color:#16a34a">${m.paid}</b></div><div class="h-box"><small>মোট বকেয়া</small><b style="color:#dc2626">${m.due}</b></div></div><div class="muted" style="margin-top:8px;text-align:center">জানু ২০২৫: ১০,০০০ • ${m.extra}</div></div>`).join('');
+}
 function openProfile(idx){
   currentIndex=idx; let m=members[idx];
   let av=document.getElementById('pAvatar'); av.className='avatar '+m.cls; av.innerHTML=avatarHTML(m);
