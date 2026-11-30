@@ -227,8 +227,10 @@ function buildHistory(untilMonth, withDue){
   return h;
 }
 const histNov = buildHistory(23,false);
-const histSep = buildHistory(21,true);
-const members=[
+  const histSep = buildHistory(21,true);
+const histMay = buildHistory(17,false);
+histMay.push(["জুন ২০২৬","৫,০০০","বকেয়া"],["জুলাই ২০২৬","৫,০০০","বকেয়া"],["আগস্ট ২০২৬","৫,০০০","বকেয়া"],["সেপ্টেম্বর ২০২৬","৫,০০০","বকেয়া"],["অক্টোবর ২০২৬","৫,০০০","বকেয়া"],["নভেম্বর ২০২৬","৫,০০০","বকেয়া"]);
+  const members=[
 {name:"Yamin Khan",bn:"ইয়ামিন খান",phone:"01919191104",join:"১ জানুয়ারি ২০২৫",status:"Active",cls:"",init:"Y",paid:"১,২০,০০০",due:"০",history:histNov,photo:"",months:"২৩ মাস (জানু ২০২৫ - নভে ২০২৬)",extra:"১০,০০০ + ২২ × ৫,০০০",basePaid:120000,baseHistory:JSON.parse(JSON.stringify(histNov))},
 {name:"Sanal Nazir",bn:"সানাল নাজির",phone:"+8801762445898",join:"১ জানুয়ারি ২০২৫",status:"Active",cls:"pink",init:"S",paid:"১,২০,০০০",due:"০",history:histNov,photo:"",months:"২৩ মাস (জানু ২০২৫ - নভে ২০২৬)",extra:"১০,০০০ + ২২ × ৫,০০০",basePaid:120000,baseHistory:JSON.parse(JSON.stringify(histNov))},
 {name:"Al Mamun",bn:"আল মামুন",phone:"+6580293509",join:"১ জানুয়ারি ২০২৫",status:"Due",cls:"greenbg",init:"A",paid:"৯০,০০০",due:"৩০,০০০",history:histMay,photo:"",months:"১৭ মাস (জানু ২০২৫ - মে ২০২৬) + ৬ মাস বকেয়া",extra:"১০,০০০ + ১৬ × ৫,০০০",basePaid:90000,baseHistory:JSON.parse(JSON.stringify(histMay))},
