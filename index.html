@@ -273,12 +273,12 @@ function recalcFromApproved(){
       if(!already) mem.history.push([p.month, toBN(amt), 'পরিশোধিত', p.row]);
     }
   });
-  var baseTotal = 940000;
+  var baseTotal = 920000;
   var newTotal = baseTotal + totalApproved;
   var el1=document.getElementById('totalFundHome'); if(el1) el1.textContent = toBN(newTotal)+' টাকা';
   var el2=document.getElementById('totalFundHisab'); if(el2) el2.textContent = toBN(newTotal)+' টাকা';
-  var sub1=document.getElementById('totalFundHomeSub'); if(sub1) sub1.textContent = totalApproved>0 ? 'আগের ৯,৪০,০০০ + নতুন Approved '+toBN(totalApproved) : '৬ জন × ১,২০,০০০ + ২ জন × ১,১০,০০০';
-  var sub2=document.getElementById('totalFundHisabSub'); if(sub2) sub2.textContent = totalApproved>0 ? 'আগের ৯,৪০,০০০ + নতুন Approved '+toBN(totalApproved) : '৬ জন × ১,২০,০০০ + ২ জন × ১,১০,০০০';
+  var sub1=document.getElementById('totalFundHomeSub'); if(sub1) sub1.textContent = totalApproved>0 ? 'আগের ৯,২০,০০০ + নতুন Approved '+toBN(totalApproved) : '৬ জন × ১,২০,০০০ + ২ জন × ১,১০,০০০';
+  var sub2=document.getElementById('totalFundHisabSub'); if(sub2) sub2.textContent = totalApproved>0 ? 'আগের ৯,২০,০০০ + নতুন Approved '+toBN(totalApproved) : '৬ জন × ১,২০,০০০ + ২ জন × ১,১০,০০০';
   renderM(members); renderHome(); renderHisabTable();
   if(document.getElementById('profile').classList.contains('active')){
     openProfile(currentIndex);
